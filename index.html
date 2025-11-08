@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="auth-screen" class="auth-screen">
+        <div class="background-image"></div>
+        <div class="auth-container">
+            <header>
+                <h1>Expense Tracker</h1>
+                <p>Manage your finances with ease</p>
+            </header>
+            <div class="content">
+                <div class="welcome-message">
+                    <h2>Welcome</h2>
+                    <p>Sign in to your account or create a new one</p>
+                </div>
+                <div class="tabs">
+                    <div class="tab active" data-tab="login">Login</div>
+                    <div class="tab" data-tab="signup">Sign Up</div>
+                </div>
+                <div id="login-form" class="form-container active">
+                    <input type="email" id="login-email" placeholder="Email">
+                    <input type="password" id="login-password" placeholder="Password">
+                    <button class="btn" id="login-btn">Login</button>
+                </div>
+                <div id="signup-form" class="form-container">
+                    <input type="text" id="signup-name" placeholder="Full Name">
+                    <input type="email" id="signup-email" placeholder="Email">
+                    <input type="password" id="signup-password" placeholder="Password">
+                    <input type="password" id="confirm-password" placeholder="Confirm Password">
+                    <button class="btn" id="signup-btn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="dashboard" class="dashboard">
+        <div class="dashboard-header">
+            <h1>Expense Tracker</h1>
+            <p id="user-welcome">Welcome back, User!</p>
+        </div>
+        <div class="dashboard-content">
+            <div class="total-section">
+                <div class="total-card">
+                    <h3>Total Balance</h3>
+                    <div class="total-amount" id="total-balance">₹0.00</div>
+                </div>
+                <div class="total-card income">
+                    <h3>Total Income</h3>
+                    <div class="total-amount" id="total-income">₹0.00</div>
+                </div>
+                <div class="total-card expense">
+                    <h3>Total Expenses</h3>
+                    <div class="total-amount" id="total-expenses">₹0.00</div>
+                </div>
+            </div>
+            
+            <div class="period-selector">
+                <div class="period active" data-period="all">All Time</div>
+                <div class="period" data-period="month">This Month</div>
+                <div class="period" data-period="year">This Year</div>
+            </div>
+            
+            <div class="month-summary-section">
+                <h3>This Month</h3>
+                <div class="month-stats">
+                    <div class="stat">
+                        <div class="stat-amount" id="month-income">₹0.00</div>
+                        <div class="stat-label">Income</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-amount" id="month-expenses">₹0.00</div>
+                        <div class="stat-label">Expenses</div>
+                    </div>
+                </div>
+                <div class="month-name" id="month-name">November 2025</div>
+            </div>
+            
+            <div class="transactions-section">
+                <div class="section-header">
+                    <h3>Transactions</h3>
+                    <div class="transaction-count" id="transaction-count">0 this month</div>
+                </div>
+                <div class="filters">
+                    <div class="filter" data-filter="type">
+                        <span>All Transactions</span>
+                        <div class="dropdown-content" id="type-dropdown">
+                            <div class="dropdown-item selected">✓ All Transactions</div>
+                            <div class="dropdown-item">Income</div>
+                            <div class="dropdown-item">Expense</div>
+                        </div>
+                    </div>
+                    <div class="filter" data-filter="months">
+                        <span>All Months</span>
+                        <div class="dropdown-content" id="months-dropdown">
+                            <div class="dropdown-item selected">✓ All Months</div>
+                            <div class="dropdown-item">January</div><div class="dropdown-item">February</div>
+                            <div class="dropdown-item">March</div><div class="dropdown-item">April</div>
+                            <div class="dropdown-item">May</div><div class="dropdown-item">June</div>
+                            <div class="dropdown-item">July</div><div class="dropdown-item">August</div>
+                            <div class="dropdown-item">September</div><div class="dropdown-item">October</div>
+                            <div class="dropdown-item">November</div><div class="dropdown-item">December</div>
+                        </div>
+                    </div>
+                    <div class="filter" data-filter="categories">
+                        <span>All Categories</span>
+                        <div class="dropdown-content" id="categories-dropdown">
+                            <div class="dropdown-item selected">✓ All Categories</div>
+                            <div class="dropdown-item">Food</div><div class="dropdown-item">Transport</div>
+                            <div class="dropdown-item">Entertainment</div><div class="dropdown-item">Shopping</div>
+                            <div class="dropdown-item">Bills</div><div class="dropdown-item">Healthcare</div>
+                            <div class="dropdown-item">Salary</div><div class="dropdown-item">Freelance</div>
+                            <div class="dropdown-item">Investment</div><div class="dropdown-item">Other</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="no-expenses" id="no-transactions">
+                    No transactions yet<br>Start tracking by clicking the add button
+                </div>
+                <div class="transactions-list" id="transactions-list"></div>
+            </div>
+        </div>
+        <div class="add-buttons">
+            <div class="add-income" id="add-income-btn">+ Income</div>
+            <div class="add-expense" id="add-expense-btn">+ Expense</div>
+        </div>
+    </div>
+    <div id="add-transaction-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Transaction</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="transaction-type">
+                    <button class="type-btn active" data-type="expense">Expense</button>
+                    <button class="type-btn" data-type="income">Income</button>
+                </div>
+                <input type="text" id="transaction-title" placeholder="Title">
+                <input type="number" id="transaction-amount" placeholder="Amount in ₹" step="0.01">
+                <select id="transaction-category">
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Investment">Investment</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="date" id="transaction-date">
+                <textarea id="transaction-notes" placeholder="Notes (Optional)" rows="2"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-transaction">Cancel</button>
+                <button class="btn" id="save-transaction">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
